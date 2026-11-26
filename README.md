@@ -143,7 +143,7 @@ Supabase Storage is the default and fallback storage path. AWS S3, Backblaze B2,
 
 ## Supported models
 
-The catalog below lists models available through BYOK and/or BabySea, as indicated by their mode options. BYOK requires the corresponding provider key. Model IDs and provider fields are registered in [`lib/model-family.ts`](lib/model-family.ts) and each provider's model family: [`lib/inference/alibaba-cloud/family.ts`](lib/inference/alibaba-cloud/family.ts), [`lib/inference/black-forest-labs/family.ts`](lib/inference/black-forest-labs/family.ts), and [`lib/inference/runway/family.ts`](lib/inference/runway/family.ts). `BYOK/BabySea` indicates that the model is supported by BabySea, as shown in the [BabySea model schemas](https://babysea.ai/model-schema).
+In the table, `BYOK` means a model is available only through the provider key; `BYOK/BabySea` means the exact model ID is available in both modes. Model IDs and provider fields are registered in [`lib/model-family.ts`](lib/model-family.ts) and each provider's model family: [`lib/inference/alibaba-cloud/family.ts`](lib/inference/alibaba-cloud/family.ts), [`lib/inference/black-forest-labs/family.ts`](lib/inference/black-forest-labs/family.ts), and [`lib/inference/runway/family.ts`](lib/inference/runway/family.ts). See the [BabySea model schemas](https://babysea.ai/model-schema).
 
 | No  | Inference Providers | Model ID                    | Type  | Mode Options |
 | :-- | :------------------ | :-------------------------- | :---: | :----------- |
@@ -179,13 +179,13 @@ The catalog below lists models available through BYOK and/or BabySea, as indicat
 | 30  | Black Forest Labs   | `bfl/flux-2-klein-9b`       | Image | BYOK/BabySea |
 | 31  | Black Forest Labs   | `bfl/flux-2-max`            | Image | BYOK/BabySea |
 | 32  | Black Forest Labs   | `bfl/flux-2-pro`            | Image | BYOK/BabySea |
-| 33  | Runway              | `runway/gen-4-image`        | Image | BYOK         |
-| 34  | Runway              | `runway/gen-4-image-turbo`  | Image | BYOK         |
+| 33  | Runway              | `runway/gen-4-image`        | Image | BYOK/BabySea |
+| 34  | Runway              | `runway/gen-4-image-turbo`  | Image | BYOK/BabySea |
 | 35  | Runway              | `runway/act-two`            | Video | BYOK         |
 | 36  | Runway              | `runway/aleph-2`            | Video | BYOK         |
-| 37  | Runway              | `runway/gen-4-aleph`        | Video | BYOK         |
-| 38  | Runway              | `runway/gen-4-turbo`        | Video | BYOK         |
-| 39  | Runway              | `runway/gen-4.5`            | Video | BYOK         |
+| 37  | Runway              | `runway/gen-4-aleph`        | Video | BYOK/BabySea |
+| 38  | Runway              | `runway/gen-4-turbo`        | Video | BYOK/BabySea |
+| 39  | Runway              | `runway/gen-4.5`            | Video | BYOK/BabySea |
 
 ## Workspace
 
