@@ -24,7 +24,7 @@ A self-hosted private workspace for generative media, built for creators and dev
 
 <strong>Checks</strong>
 
-[![Netlify Status](https://img.shields.io/netlify/434860ff-16fc-44d6-b03e-a718acdc6ec6?style=for-the-badge&logo=netlify&logoColor=white&label=netlify&color=BEF9C6)](https://app.netlify.com/projects/sherin/deploys)
+[![Netlify Status](https://img.shields.io/netlify/7ed9a390-7ad5-4967-b818-110863f04ebb?style=for-the-badge&logo=netlify&logoColor=white&label=netlify&color=BEF9C6)](https://app.netlify.com/projects/sherin/deploys)
 [![GitLabCI](https://img.shields.io/gitlab/pipeline-status/babysea/sherin?branch=main&style=for-the-badge&label=gitlabci&logo=gitlab&logoColor=white&color=FC6D26)](https://gitlab.com/babysea/sherin/-/commits/main)
 [![Sentry](https://img.shields.io/github/actions/workflow/status/babysea-community/sherin/sentry-check.yml?style=for-the-badge&label=sentry&logo=sentry&logoColor=white&color=181225)](https://github.com/babysea-community/sherin/actions/workflows/sentry-check.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/babysea-community/sherin/codeql.yml?style=for-the-badge&label=codeql&logo=github&logoColor=white)](https://github.com/babysea-community/sherin/actions/workflows/codeql.yml)
@@ -38,6 +38,7 @@ A self-hosted private workspace for generative media, built for creators and dev
 [![React](https://custom-icon-badges.demolab.com/badge/react-53C1DE?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
 [![Semantic Lady](https://custom-icon-badges.demolab.com/badge/semantic_lady-EC4899?style=for-the-badge&logo=semantic-lady)](https://github.com/babysea-community/semantic-lady)
 [![BabySea](https://custom-icon-badges.demolab.com/badge/babysea-14B8A6?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai)
+[![Alibaba Cloud](https://custom-icon-badges.demolab.com/badge/alibaba_cloud-FF6A00?style=for-the-badge&logo=alibaba-cloud&logoColor=white)](https://www.alibabacloud.com)
 [![Black Forest Labs](https://custom-icon-badges.demolab.com/badge/black_forest_labs-07130E?style=for-the-badge&logo=blackforestlabs&logoColor=white)](https://bfl.ai)
 [![Runway](https://custom-icon-badges.demolab.com/badge/runway-000000?style=for-the-badge&logo=runway&logoColor=white)](https://runwayml.com)
 [![Supabase](https://custom-icon-badges.demolab.com/badge/supabase-249361?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
@@ -130,7 +131,7 @@ Use [`.env.example`](.env.example) as the source of truth for inference mode and
 This project supports bring-your-own-key (BYOK) inference across multiple providers plus BabySea execution, all sharing the same Studio workflow:
 
 - `INFERENCE_PROVIDER=byok` - every configured BYOK provider is active at once. Set `DASHSCOPE_API_KEY` to enable Alibaba Cloud models, `BFL_API_KEY` to enable Black Forest Labs models, and `RUNWAYML_API_SECRET` to enable Runway models; set any combination to run them together. Each model routes to its provider by id prefix.
-- `INFERENCE_PROVIDER=babysea` - run the combined model catalog through BabySea.
+- `INFERENCE_PROVIDER=babysea` - run models available in BabySea's model catalog through BabySea.
 
 BabySea model schemas are published at [babysea.ai/model-schema](https://babysea.ai/model-schema).
 
@@ -138,28 +139,53 @@ BabySea model schemas are published at [babysea.ai/model-schema](https://babysea
 
 Use [`.env.example`](.env.example) as the source of truth for storage provider, quota, worker, and monitoring configuration.
 
-Supabase Storage is the default and fallback storage path. AWS S3, Backblaze B2, Cloudflare R2, and Vercel Blob are available when you want generated media in your own bucket or blob store. Leave the Backblaze B2 env values blank unless you intentionally set `STORAGE_PROVIDER=backblaze-b2`.
+Supabase Storage is the default and fallback storage path. AWS S3, Backblaze B2, Cloudflare R2, and Vercel Blob are available when you want generated media in your own bucket or blob store.
 
 ## Supported models
 
-Supported model names and provider fields are registered in [`lib/model-family.ts`](lib/model-family.ts), [`lib/inference/black-forest-labs/models.ts`](lib/inference/black-forest-labs/models.ts), [`lib/inference/runway/models.ts`](lib/inference/runway/models.ts), and [`lib/inference/babysea/models.ts`](lib/inference/babysea/models.ts).
+The catalog below lists models available through BYOK and/or BabySea, as indicated by their mode options. BYOK requires the corresponding provider key. Model IDs and provider fields are registered in [`lib/model-family.ts`](lib/model-family.ts) and each provider's model family: [`lib/inference/alibaba-cloud/family.ts`](lib/inference/alibaba-cloud/family.ts), [`lib/inference/black-forest-labs/family.ts`](lib/inference/black-forest-labs/family.ts), and [`lib/inference/runway/family.ts`](lib/inference/runway/family.ts). `BYOK/BabySea` indicates that the model is supported by BabySea, as shown in the [BabySea model schemas](https://babysea.ai/model-schema).
 
-| Model name               | Model ID                   |
-| :----------------------- | :------------------------- |
-| FLUX 1.1 Pro             | `bfl/flux-1.1-pro`         |
-| FLUX 1.1 Pro Ultra       | `bfl/flux-1.1-pro-ultra`   |
-| FLUX 2 Flex              | `bfl/flux-2-flex`          |
-| FLUX 2 Klein 4B          | `bfl/flux-2-klein-4b`      |
-| FLUX 2 Klein 9B          | `bfl/flux-2-klein-9b`      |
-| FLUX 2 Max               | `bfl/flux-2-max`           |
-| FLUX 2 Pro               | `bfl/flux-2-pro`           |
-| Runway Act Two           | `runway/act-two`           |
-| Runway Aleph 2           | `runway/aleph-2`           |
-| Runway Gen-4.5           | `runway/gen-4.5`           |
-| Runway Gen-4 Aleph       | `runway/gen-4-aleph`       |
-| Runway Gen-4 Image       | `runway/gen-4-image`       |
-| Runway Gen-4 Image Turbo | `runway/gen-4-image-turbo` |
-| Runway Gen-4 Turbo       | `runway/gen-4-turbo`       |
+| No  | Inference Providers | Model ID                    | Type  | Mode Options |
+| :-- | :------------------ | :-------------------------- | :---: | :----------- |
+| 1   | Alibaba Cloud       | `qwen/image`                | Image | BYOK/BabySea |
+| 2   | Alibaba Cloud       | `qwen/image-2`              | Image | BYOK/BabySea |
+| 3   | Alibaba Cloud       | `qwen/image-2-pro`          | Image | BYOK/BabySea |
+| 4   | Alibaba Cloud       | `qwen/image-edit`           | Image | BYOK/BabySea |
+| 5   | Alibaba Cloud       | `qwen/image-edit-max`       | Image | BYOK         |
+| 6   | Alibaba Cloud       | `qwen/image-edit-plus`      | Image | BYOK/BabySea |
+| 7   | Alibaba Cloud       | `qwen/image-max`            | Image | BYOK         |
+| 8   | Alibaba Cloud       | `qwen/image-plus`           | Image | BYOK         |
+| 9   | Alibaba Cloud       | `wan/2.1-imageedit`         | Image | BYOK         |
+| 10  | Alibaba Cloud       | `wan/2.5-i2i-preview`       | Image | BYOK         |
+| 11  | Alibaba Cloud       | `wan/2.6-image`             | Image | BYOK         |
+| 12  | Alibaba Cloud       | `wan/2.6-t2i`               | Image | BYOK         |
+| 13  | Alibaba Cloud       | `wan/2.7-image`             | Image | BYOK         |
+| 14  | Alibaba Cloud       | `wan/2.7-image-pro`         | Image | BYOK         |
+| 15  | Alibaba Cloud       | `z/image-turbo`             | Image | BYOK         |
+| 16  | Alibaba Cloud       | `happyhorse/1.0-i2v`        | Video | BYOK         |
+| 17  | Alibaba Cloud       | `happyhorse/1.0-r2v`        | Video | BYOK         |
+| 18  | Alibaba Cloud       | `happyhorse/1.0-t2v`        | Video | BYOK         |
+| 19  | Alibaba Cloud       | `happyhorse/1.0-video-edit` | Video | BYOK         |
+| 20  | Alibaba Cloud       | `wan/2.2-animate-mix`       | Video | BYOK         |
+| 21  | Alibaba Cloud       | `wan/2.2-animate-move`      | Video | BYOK         |
+| 22  | Alibaba Cloud       | `wan/2.7-i2v-2026-04-25`    | Video | BYOK         |
+| 23  | Alibaba Cloud       | `wan/2.7-r2v`               | Video | BYOK         |
+| 24  | Alibaba Cloud       | `wan/2.7-t2v`               | Video | BYOK         |
+| 25  | Alibaba Cloud       | `wan/2.7-videoedit`         | Video | BYOK         |
+| 26  | Black Forest Labs   | `bfl/flux-1.1-pro`          | Image | BYOK/BabySea |
+| 27  | Black Forest Labs   | `bfl/flux-1.1-pro-ultra`    | Image | BYOK/BabySea |
+| 28  | Black Forest Labs   | `bfl/flux-2-flex`           | Image | BYOK/BabySea |
+| 29  | Black Forest Labs   | `bfl/flux-2-klein-4b`       | Image | BYOK/BabySea |
+| 30  | Black Forest Labs   | `bfl/flux-2-klein-9b`       | Image | BYOK/BabySea |
+| 31  | Black Forest Labs   | `bfl/flux-2-max`            | Image | BYOK/BabySea |
+| 32  | Black Forest Labs   | `bfl/flux-2-pro`            | Image | BYOK/BabySea |
+| 33  | Runway              | `runway/gen-4-image`        | Image | BYOK         |
+| 34  | Runway              | `runway/gen-4-image-turbo`  | Image | BYOK         |
+| 35  | Runway              | `runway/act-two`            | Video | BYOK         |
+| 36  | Runway              | `runway/aleph-2`            | Video | BYOK         |
+| 37  | Runway              | `runway/gen-4-aleph`        | Video | BYOK         |
+| 38  | Runway              | `runway/gen-4-turbo`        | Video | BYOK         |
+| 39  | Runway              | `runway/gen-4.5`            | Video | BYOK         |
 
 ## Workspace
 
@@ -207,16 +233,16 @@ Use an external scheduler for `GET /api/generations/process` when you want backg
 
 ## Customize
 
-| Change     | Files                                                                                                                                                                                      |
-| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UI         | `app/page.tsx`, `app/access/page.tsx`, `app/dashboard/**`                                                                                                                                  |
-| Auth       | `lib/auth/owner.ts`, `app/access/_lib/server-actions.ts`, `supabase/migrations/001_sherin.sql`                                                                                             |
-| Models     | `lib/model-family.ts`, `lib/app-config.ts`, `lib/inference/black-forest-labs/models.ts`, `lib/inference/runway/models.ts`, `lib/inference/babysea/models.ts`, `test/sherin-models.test.ts` |
-| Inference  | `lib/inference/index.ts`, `lib/inference/black-forest-labs/server-actions.ts`, `lib/inference/runway/server-actions.ts`, `lib/inference/babysea/server-actions.ts`                         |
-| Storage    | `lib/storage/index.ts`, `lib/storage/*/server-actions.ts`, `lib/storage/s3-compatible-storage.ts`, `supabase/migrations/001_sherin.sql`                                                    |
-| Worker     | `app/dashboard/studio/_lib/generation-worker.ts`, `app/api/generations/process/route.ts`                                                                                                   |
-| Monitoring | `instrumentation.ts`, `instrumentation-client.ts`, `lib/monitoring`, `scripts/sentry-project-check.mjs`                                                                                    |
-| Deploy     | `.do/deploy.template.yaml`, `.env.example`, `netlify.toml`, `render.yaml`, `vercel.json`, `scripts/doctor.mjs`                                                                             |
+| Change     | Files                                                                                                                                                                                                                               |
+| :--------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI         | `app/page.tsx`, `app/access/page.tsx`, `app/dashboard/**`                                                                                                                                                                           |
+| Auth       | `lib/auth/owner.ts`, `app/access/_lib/server-actions.ts`, `supabase/migrations/001_sherin.sql`                                                                                                                                      |
+| Models     | `lib/model-family.ts`, `lib/app-config.ts`, `lib/inference/alibaba-cloud/family.ts`, `lib/inference/black-forest-labs/family.ts`, `lib/inference/runway/family.ts`, `lib/inference/babysea/models.ts`, `test/sherin-models.test.ts` |
+| Inference  | `lib/inference/index.ts`, `lib/inference/black-forest-labs/server-actions.ts`, `lib/inference/runway/server-actions.ts`, `lib/inference/babysea/server-actions.ts`                                                                  |
+| Storage    | `lib/storage/index.ts`, `lib/storage/*/server-actions.ts`, `lib/storage/s3-compatible-storage.ts`, `supabase/migrations/001_sherin.sql`                                                                                             |
+| Worker     | `app/dashboard/studio/_lib/generation-worker.ts`, `app/api/generations/process/route.ts`                                                                                                                                            |
+| Monitoring | `instrumentation.ts`, `instrumentation-client.ts`, `lib/monitoring`, `scripts/sentry-project-check.mjs`                                                                                                                             |
+| Deploy     | `.do/deploy.template.yaml`, `.env.example`, `netlify.toml`, `render.yaml`, `vercel.json`, `scripts/doctor.mjs`                                                                                                                      |
 
 ## Troubleshooting
 
